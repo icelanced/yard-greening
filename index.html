@@ -2,16 +2,17 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Озеленение двора в Новокосине | Максим Ночной</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=violet-1">
 <script defer src="model.js"></script><script defer src="app.js?v=c4572ac8"></script></head>
-<body>
-<nav><strong>Московский Политех &nbsp; / &nbsp; ММАД</strong><a href="#cost">Смета</a><a href="#forecast">Прогноз</a><a href="#compare">Проверка</a><a href="#data">Источники</a></nav>
+<body id="top">
+<nav><strong>Московский Политех <em>ММАД</em></strong><a href="#cost">Смета</a><a href="#forecast">Прогноз</a><a href="#compare">Проверка</a><a href="#data">Источники</a></nav>
 <main>
-<section class="intro">
+<section class="intro"><div class="lead">
 <small>МОСКВА &nbsp; / &nbsp; НОВОКОСИНСКАЯ УЛ., 13, КОРП. 1-4</small>
-<h1>Сколько стоит озеленить двор?</h1>
+<h1>Сколько стоит<br><em>озеленить двор?</em></h1>
 <p>5 октября 2026 года в Новокосине заключили контракт на поставку и посадку кустарников. Здесь можно проверить смету и оценить, сколько обойдётся повторение работ в 2028-2030 годах.</p>
-<div class="data"><div>Объём контракта<b>4 068 кустарников</b></div><div>Начальная цена<b>26 690 368,81 ₽</b></div><div>Цена договора<b>13 345 184,40 ₽</b></div></div></section>
+<a class="jump" href="#cost">Рассчитать смету <span aria-hidden="true">↓</span></a></div>
+<div class="data"><div>Объём контракта<b>4 068 кустарников</b></div><div>Начальная цена<b>26 690 368,81 ₽</b></div><div>Цена договора<b>13 345 184,40 ₽</b></div></div></section>
 <div class="columns" id="cost"><section>
 <small>01 &nbsp; / &nbsp; ОБЪЁМ РАБОТ</small><h2>Смета посадок</h2>
 <p>Укажи количество по каждой позиции. Цена за штуку зафиксирована в контракте.</p>
@@ -20,7 +21,7 @@
 <label>№ 2 · 3 287,90 ₽<input name="q2" type="number" value="265" required min="0" max="1000000"></label>
 <label>№ 3 · 3 292,88 ₽<input name="q3" type="number" value="1" required min="0" max="1000000"></label>
 <label>Прогонов (1-1 000)<input name="n" type="number" value="1000" required min="1" max="1000"></label>
-<button>Рассчитать стоимость</button><button type="button" id="reset">Вернуть данные контракта</button></form></section>
+<div class="buttons"><button>Рассчитать стоимость</button><button type="button" id="reset">Вернуть данные контракта</button></div></form></section>
 <section class="dark" aria-live="polite"><small id="status"></small><h2 id="amount"></h2>
 <p id="info"></p><div id="bars"></div><p>Каждый год показывает цену одной и той же закупки в октябре. Уход после посадки в стоимость не входит.</p></section></div>
 <section id="forecast"><small>02 &nbsp; / &nbsp; ИНДЕКСАЦИЯ</small><h2>Прогноз стоимости, ₽</h2>
@@ -44,4 +45,4 @@
 <p>Объёмы и цены взяты из публикаций данных ЕИС на «ГосАналитике». Из таблицы Банка России взята годовая инфляция за октябрь каждого года. Изменённые объёмы и все будущие суммы относятся к расчётным сценариям.</p>
 <div id="sources"></div><div id="rates"></div></section>
 <noscript>Включите JavaScript для расчёта прогноза.</noscript>
-</main><footer>Ночной Максим Сергеевич &nbsp; / &nbsp; 241-327 &nbsp; / &nbsp; Математические методы анализа данных &nbsp; / &nbsp; 2026</footer></body></html>
+</main><footer><strong>Ночной Максим Сергеевич · 241-327</strong><span>Математические методы анализа данных · 2026</span><a href="#top">Наверх ↑</a></footer></body></html>
