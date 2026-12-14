@@ -41,5 +41,5 @@ table('lots',source.lots.map(([n,id,dt,x,y,url])=>[n,link(id,url),dt,num(x),num(
 ['Извещение','Контракт','Банк России','ЕИС','Лот 29 без контракта'].forEach((label,i)=>el('sources').append(link(label,source.urls[i])));
 source.rates.forEach((v,i)=>{const s=document.createElement('span');s.textContent=String(2017+i)+' · '+num(v)+'%';el('rates').append(s)});
 form.addEventListener('submit',e=>{e.preventDefault();draw()});
-el('reset').addEventListener('click',()=>{form.reset();draw()});
+el('reset').addEventListener('click',()=>{HTMLFormElement.prototype.reset.call(form);draw()});
 draw();
