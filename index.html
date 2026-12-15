@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Озеленение двора в Новокосине | Максим Ночной</title>
 <link rel="stylesheet" href="style.css?v=violet-1">
-<script defer src="model.js"></script><script defer src="app.js?v=review-15"></script></head>
+<script defer src="model.js?v=lecture-2"></script><script defer src="app.js?v=lecture-2"></script></head>
 <body id="top">
 <nav><strong>Московский Политех <em>ММАД</em></strong><a href="#cost">Смета</a><a href="#forecast">Прогноз</a><a href="#compare">Проверка</a><a href="#data">Источники</a></nav>
 <main>
@@ -38,9 +38,10 @@
 <p><span id="accuracy"></span> Сравнение касается двух способов индексации. Российский ИПЦ лишь приближённо отражает цены на озеленение в Москве. По этим данным нельзя оценить ошибку прогноза будущих торгов.</p>
 <details><summary>Все девять проверок по годам</summary><div class="scroll"><table><thead><tr><th>Период</th><th>Индекс</th><th>Оценка A</th><th>Оценка B</th><th>Ошибка A</th><th>Ошибка B</th></tr></thead><tbody id="tests"></tbody></table></div></details>
 <details><summary>Регрессия по десяти московским закупкам</summary>
-<p><span id="lotsFit"></span> X и Y обозначают начальную цену и цену договора в миллионах рублей. В таблице суммы указаны в рублях. Номера контрактов ведут к источникам.</p>
+<p><span id="lotsFit"></span> X и Y обозначают начальную цену и цену договора в миллионах рублей. В таблице суммы указаны в рублях. Номера контрактов ведут к источникам. Коэффициенты рассчитаны по алгоритму № 2 из лекции «Исследование корреляции». В записи y = ax + b коэффициент a задаёт наклон, b - свободный член.</p>
 <div class="scroll"><table><thead><tr><th>Лот</th><th>Контракт</th><th>Дата</th><th>Начальная цена</th><th>Цена договора</th></tr></thead><tbody id="lots"></tbody></table></div>
-<p><span id="checkLot"></span> Серия лотов 20-30 ограничена одним заказчиком и одним месяцем. По лоту 29 контракт не заключён. Условия торгов в Новокосине отличаются, поэтому смету индексируем по расценкам самого двора.</p></details></section>
+<p><span id="checkLot"></span> Серия лотов 20-30 ограничена одним заказчиком и одним месяцем. Условия торгов в Новокосине отличаются, поэтому смету индексируем по расценкам самого двора.</p>
+<p id="lot29"></p></details></section>
 <section id="data"><small>04 &nbsp; / &nbsp; ДАННЫЕ</small><h2>Откуда взяты цифры</h2>
 <p>Объёмы и цены взяты из публикаций данных ЕИС на «ГосАналитике». Единицы измерения приведены по извещению. Банк России публикует годовую инфляцию по данным Росстата. Расчёт выполнен в декабре 2026 года после публикации октябрьского ИПЦ. На дату заключения договора этот показатель ещё не был известен.</p>
 <div id="sources"></div><div id="rates"></div></section>

@@ -42,7 +42,10 @@ function draw(){
  table('tests',r.test.map(t=>[t.start+'-'+(t.start+t.h),num(t.fact,4),num(t.A,4),num(t.B,4),pct(t.ea),pct(t.eb)]));
 }
 const contract=estimate(),mu=average(source.rates),c=contract.cross;
-const equation=fit=>num(fit.a,6)+(fit.b<0?' − ':' + ')+num(Math.abs(fit.b),6);
+const equation=(fit,variable)=>num(fit.a,6)+variable+(fit.b<0?' − ':' + ')+num(Math.abs(fit.b),6);
+const courtyardX=contract.limit/1e6;
+const courtyardFit=c.a*courtyardX+c.b;
+const extendedFit=contract.crossWithLot29;
 const discount=source.lots.map(l=>100*(1-l[4]/l[3]));
 el('opening').textContent=num(contract.limit)+' ₽';
 el('contract').textContent=num(contract.base)+' ₽';
@@ -57,11 +60,18 @@ function defaults(){
 defaults();
 el('mu').textContent='Средний годовой темп за десять октябрей составил '+num(mu,3)+'%.';
 el('growth').textContent=num(1+mu/100,5);
-el('lineA').textContent='Модель A даёт Î = '+equation(contract.reg)+' × t. Индекс октября 2026 года равен '+num(contract.index.at(-1),4)+'.';
-el('lotsFit').textContent='Для лотов ГБУ «Мосремонт» получаем Ŷ = '+equation(c)+' × X при R² = '+num(c.r2,4)+'.';
-el('checkLot').textContent='В этой серии снижение составило от '+num(Math.min(...discount),1)+' до '+num(Math.max(...discount),1)+'%, в Новокосине '+pct(1-contract.base/contract.limit)+'. Для исходного двора регрессия даёт '+num(c.a+c.b*contract.limit/1e6)+' млн ₽ при договорной цене '+num(contract.base/1e6)+' млн ₽.';
+el('lineA').textContent='Модель A даёт Îᴬ = '+equation(contract.reg,'t')+'. Индекс октября 2026 года равен '+num(contract.index.at(-1),4)+'.';
+el('lotsFit').textContent='Для лотов ГБУ «Мосремонт» получаем Ŷ = '+equation(c,'X')+' при R² = '+num(c.r2,4)+'.';
+el('checkLot').textContent='В этой серии снижение составило от '+num(Math.min(...discount),1)+' до '+num(Math.max(...discount),1)+'%, в Новокосине '+pct(1-contract.base/contract.limit)+'. Для исходного двора регрессия даёт '+num(courtyardFit)+' млн ₽ при договорной цене '+num(contract.base/1e6)+' млн ₽.';
 table('lots',source.lots.map(([n,id,dt,x,y,url])=>[n,link(id,url),dt,num(x),num(y)]));
-['Извещение','Контракт','Банк России','ЕИС','Лот 29 без контракта'].forEach((label,i)=>el('sources').append(link(label,source.urls[i])));
+const lot29Check=extendedFit.a*courtyardX+extendedFit.b;
+el('lot29').append(
+ 'После несостоявшегося конкурса по лоту 29 '+lot29.date+' заключили ',
+ link('контракт',lot29.url),
+ '. Начальная цена составляла '+num(lot29.initial)+' ₽, цена договора - '+num(lot29.contract)+' ₽. При проверке по 11 лотам оценка для двора меняется с '+num(courtyardFit)+' до '+num(lot29Check)+' млн ₽.'
+);
+['Извещение','Контракт','Банк России','ЕИС','Процедура по лоту 29'].forEach((label,i)=>el('sources').append(link(label,source.urls[i])));
+el('sources').append(link('Контракт по лоту 29',lot29.url));
 source.rates.forEach((v,i)=>{const s=document.createElement('span');s.textContent=String(2017+i)+' · '+num(v)+'%';el('rates').append(s)});
 form.addEventListener('submit',e=>{e.preventDefault();draw()});
 el('reset').addEventListener('click',()=>{HTMLFormElement.prototype.reset.call(form);defaults();draw()});
